@@ -14,7 +14,12 @@ cap = cv2.VideoCapture(0)
 if not cap.isOpened():
     raise RuntimeError("No se pudo abrir la camara")
 
-tiempo_designado = 1
+tiempo_designado = 100
+tiempo_total = 0
+tiempo_total_c = 0
+tiempo_total_f = 0
+tiempo_total_p = 0
+tiempo_total_s = 0
 
 inicio = time.monotonic()
 
@@ -46,27 +51,38 @@ while True:
     cv2.putText(pantalla, texto, (15, 35), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 200, 0), 2)
     cv2.imshow("Webcam Botellas", pantalla)
 
-    tiempo_c = 0
-    tiempo_f = 0
-    tiempo_p = 0
-    tiempo_s = 0
-
     if marca_predicha == "Coca-Cola":
         tiempo_c = time.monotonic()
+        while(True):
+            if marca_predicha != "Coca-Cola":
+                tiempo_c = time.monotonic() - tiempo_c
+                tiempo_total_c = tiempo_total_c + tiempo_c
+                break
     elif marca_predicha == "Fanta":
         tiempo_f = time.monotonic()
+        while(True):
+            if marca_predicha != "Fanta":
+                tiempo_f = time.monotonic() - tiempo_f
+                tiempo_total_f = tiempo_total_f + tiempo_f
+                break
     elif marca_predicha == "Powerade":
         tiempo_p = time.monotonic()
+        while(True):
+            if marca_predicha != "Powerade":
+                tiempo_p = time.monotonic() - tiempo_p
+                tiempo_total_p = tiempo_total_p + tiempo_p
+                break
     elif marca_predicha == "Salvietti":
         tiempo_s = time.monotonic()
+        while(True):
+            if marca_predicha != "Salvietti":
+                tiempo_s = time.monotonic() - tiempo_s
+                tiempo_total_s = tiempo_total_s + tiempo_s
+                break
 
-    tiempo_total_c = tiempo_total_c + tiempo_c
-    tiempo_total_f = tiempo_total_f + tiempo_f
-    tiempo_total_p = tiempo_total_p + tiempo_p
-    tiempo_total_s = tiempo_total_s + tiempo_s
-    tiempo_total = tiempo_f + tiempo_c + tiempo_p + tiempo_s
+    transcurrido = time.monotonic() - inicio
 
-    if inicio == tiempo_designado:
+    if transcurrido == tiempo_designado:
         break
 
 print(tiempo_total_s)
